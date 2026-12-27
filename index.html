@@ -169,14 +169,14 @@ function clean(o){
 }
 
 /* ---------- จำว่าเครื่องนี้เป็นใคร (ต่อทริป) ---------- */
-function meKey(){ return "harn-friend-me|"+D.n+"|"+D.at; }
+function meKey(){ return "harn-friend-me|"+D.n+"|"+payerName(); }
 function loadMe(){
   const q=new URLSearchParams(location.search).get("me");
   if(q!=null&&D.people[+q]) return +q;
-  try{ const v=localStorage.getItem(meKey()); if(v!=null&&D.people[+v]) return +v; }catch(e){}
+  try{ const v=localStorage.getItem(meKey()); if(v) return D.people.findIndex(p=>p.name===v); }catch(e){}
   return -1;
 }
-function saveMe(i){ try{ if(i<0) localStorage.removeItem(meKey()); else localStorage.setItem(meKey(),String(i)); }catch(e){} }
+function saveMe(i){ try{ if(i<0) localStorage.removeItem(meKey()); else localStorage.setItem(meKey(),D.people[i].name); }catch(e){} }
 
 /* ---------- จอ ---------- */
 function payerName(){ return D.py>=0?D.people[D.py].name:"คนจ่ายบิล"; }
